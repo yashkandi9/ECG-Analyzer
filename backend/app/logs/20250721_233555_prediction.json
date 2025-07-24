@@ -1,0 +1,21 @@
+{
+    "filename": "234.csv",
+    "timestamp": "20250721_233555",
+    "num_heartbeats": 16395,
+    "class_counts": {
+        "Normal": 9156,
+        "PVC": 7239
+    },
+    "predicted_classes": [
+        "Normal",
+        "Normal",
+        "Normal",
+        "Normal",
+        "Normal",
+        "Normal",
+        "Normal",
+        "Normal",
+        "Normal",
+        "Normal"
+    ]
+}

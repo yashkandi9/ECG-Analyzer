@@ -37,8 +37,8 @@ frontend/node_modules/
 # ======================
 # PyTorch model files
 # ======================
-*.pth
-*.pt
+# *.pth
+# *.pt
 
 # ======================
 # VSCode
@@ -47,12 +47,12 @@ frontend/node_modules/
 
 # ======================
 # Logs & Artifacts
-# ======================
-*.log
-app/logs/
-*.json
-*.csv
-*.npy
+# # ======================
+# *.log
+# app/logs/
+# *.json
+# *.csv
+# *.npy
 
 # ======================
 # Frontend - Vite / React
