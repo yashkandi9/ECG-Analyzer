@@ -1,0 +1,73 @@
+# ======================
+# Global ignores
+# ======================
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+*.bak
+
+# ======================
+# Python
+# ======================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.env
+.venv
+venv/
+ENV/
+env/
+*.sqlite3
+
+# ======================
+# Jupyter Notebooks
+# ======================
+.ipynb_checkpoints
+
+# ======================
+# Virtual Environments
+# ======================
+backend/venv/
+frontend/node_modules/
+
+# ======================
+# PyTorch model files
+# ======================
+*.pth
+*.pt
+
+# ======================
+# VSCode
+# ======================
+.vscode/
+
+# ======================
+# Logs & Artifacts
+# ======================
+*.log
+app/logs/
+*.json
+*.csv
+*.npy
+
+# ======================
+# Frontend - Vite / React
+# ======================
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.development.local
+frontend/.env.test.local
+frontend/.env.production.local
+
+# ======================
+# OS specific
+# ======================
+ehthumbs.db
+Icon?
+
+data/mitbih_database.zip
