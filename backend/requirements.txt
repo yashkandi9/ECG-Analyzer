@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+pandas
+numpy
+scikit-learn
+PyWavelets
+matplotlib
+torch
+python-dotenv
+Pillow
+google-generativeai
+tensorflow 
+keras 
+opencv-python
+python-multipart 
+openai

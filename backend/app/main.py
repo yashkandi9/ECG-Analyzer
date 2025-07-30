@@ -2,6 +2,10 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routes import predict
+from app.routes import image_analyzer, image_classifier
+from dotenv import load_dotenv
+load_dotenv()
+
 
 app = FastAPI(
     title="ECG Classifier API",
@@ -18,11 +22,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 # Include routes
 app.include_router(predict.router, prefix="/api")
+app.include_router(image_analyzer.router, prefix="/api")
+app.include_router(image_classifier.router, prefix="/api")
 
-# @ap
-# 
-# p.get("/")
+
+
+
+# @app.get("/")
 # def read_root():
 #     return {"message": "ECG Classification API is running 🚀"}
