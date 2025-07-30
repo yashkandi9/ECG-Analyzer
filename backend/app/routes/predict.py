@@ -58,29 +58,24 @@ def load_ecg_from_file(file: UploadFile) -> np.ndarray:
 
 @router.post("/predict")
 async def predict_ecg(file: UploadFile = File(...)):
-    """
-    Accept an uploaded ECG file and return predicted heartbeat classes.
-    """
     try:
         raw_signal = load_ecg_from_file(file)
     except HTTPException as e:
         raise e
 
-    # Process the raw signal
+    # Reset file pointer for saving raw data
+    file.file.seek(0)
+
     try:
-        beats_tensor = preprocess_ecg_signal(raw_signal)  # shape: [N, 1, 360]
+        beats_tensor = preprocess_ecg_signal(raw_signal)
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Preprocessing failed: {str(e)}")
-
-    # if beats_tensor.shape[0] == 0:
-    #     raise HTTPException(status_code=400, detail="No valid heartbeats found in the signal.")
 
     with torch.no_grad():
         inputs = torch.tensor(beats_tensor).to(device)
         outputs = model(inputs)
         predictions = torch.argmax(outputs, dim=1).cpu().numpy().tolist()
 
-     # Map to human-readable class labels
     class_map = {
         0: "Normal",
         1: "LBBB",
@@ -102,15 +97,16 @@ async def predict_ecg(file: UploadFile = File(...)):
         "timestamp": timestamp,
         "num_heartbeats": len(predicted_labels),
         "class_counts": class_counts,
-        "predicted_classes": predicted_labels[:10]  # Save preview only
+        "predicted_classes": predicted_labels[:10]
     }
 
-    # Save full prediction and raw data
+    # Save JSON log
     with open(os.path.join(log_dir, f"{timestamp}_prediction.json"), "w") as f:
         json.dump(log_data, f, indent=4)
 
+    # Save original file
     with open(os.path.join(log_dir, f"{timestamp}_{file.filename}"), "wb") as f:
-        f.write(file.file.read())
+        f.write(file.file.read())  # ✅ This works after seek(0)
 
     return {
         "num_heartbeats": len(predicted_labels),
